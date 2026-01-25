@@ -5,4 +5,5 @@ You can use a software TNC(such as direwolf) to receive the audio from UDP strea
 
 ## IC-9700 Configuration
 Set USB audio output to **IF**.
+
 ![USB AUDIO](usb_audio.png)
