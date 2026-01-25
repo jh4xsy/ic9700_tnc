@@ -1,6 +1,7 @@
 options:
   parameters:
     author: JH4XSY/1
+    catch_exceptions: 'True'
     category: '[GRC Hier Blocks]'
     cmake_opt: ''
     comment: ''
@@ -96,63 +97,6 @@ blocks:
     coordinate: [720, 300.0]
     rotation: 0
     state: enabled
-- name: blocks_udp_sink_0_0
-  id: blocks_udp_sink
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    eof: 'True'
-    ipaddr: destination
-    port: port
-    psize: '1472'
-    type: short
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [896, 192.0]
-    rotation: 0
-    state: enabled
-- name: blocks_udp_sink_0_0_0
-  id: blocks_udp_sink
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    eof: 'True'
-    ipaddr: destination
-    port: port+10
-    psize: '1472'
-    type: short
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [896, 280.0]
-    rotation: 0
-    state: enabled
-- name: blocks_udp_sink_0_0_0_0
-  id: blocks_udp_sink
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    eof: 'True'
-    ipaddr: destination
-    port: port+20
-    psize: '1472'
-    type: short
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [896, 368.0]
-    rotation: 0
-    state: enabled
 - name: destination
   id: parameter
   parameters:
@@ -162,7 +106,7 @@ blocks:
     label: destination
     short_id: ''
     type: str
-    value: localhost
+    value: 127.0.0.1
   states:
     bus_sink: false
     bus_source: false
@@ -207,6 +151,66 @@ blocks:
     coordinate: [264, 280.0]
     rotation: 0
     state: enabled
+- name: network_udp_sink_0
+  id: network_udp_sink
+  parameters:
+    addr: destination
+    affinity: ''
+    alias: ''
+    comment: ''
+    header: '0'
+    payloadsize: '1472'
+    port: port+10
+    send_eof: 'False'
+    type: short
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [904, 272.0]
+    rotation: 0
+    state: enabled
+- name: network_udp_sink_0_0
+  id: network_udp_sink
+  parameters:
+    addr: destination
+    affinity: ''
+    alias: ''
+    comment: ''
+    header: '0'
+    payloadsize: '1472'
+    port: port+20
+    send_eof: 'False'
+    type: short
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [904, 384.0]
+    rotation: 0
+    state: enabled
+- name: network_udp_sink_0_0_0
+  id: network_udp_sink
+  parameters:
+    addr: destination
+    affinity: ''
+    alias: ''
+    comment: ''
+    header: '0'
+    payloadsize: '1472'
+    port: port
+    send_eof: 'False'
+    type: short
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [904, 152.0]
+    rotation: 0
+    state: enabled
 - name: note_0
   id: note
   parameters:
@@ -230,7 +234,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1104, 212.0]
+    coordinate: [1104, 180.0]
     rotation: 0
     state: true
 - name: note_0_0_0_0
@@ -243,7 +247,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1112, 388.0]
+    coordinate: [1104, 412.0]
     rotation: 0
     state: true
 - name: note_0_0_0_1
@@ -269,7 +273,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [920, 132.0]
+    coordinate: [904, 508.0]
     rotation: 0
     state: true
 - name: offset
@@ -354,12 +358,12 @@ blocks:
     legend: 'True'
     maxoutbuf: '0'
     minoutbuf: '0'
-    name: '""'
+    name: '"IC9700 IF OUT"'
     nconnections: '1'
     showports: 'False'
     type: float
     update_time: '0.10'
-    wintype: firdes.WIN_BLACKMAN_hARRIS
+    wintype: window.WIN_BLACKMAN_hARRIS
   states:
     bus_sink: false
     bus_source: false
@@ -415,12 +419,12 @@ blocks:
     legend: 'True'
     maxoutbuf: '0'
     minoutbuf: '0'
-    name: '""'
+    name: '"Offset -12kHz"'
     nconnections: '1'
     showports: 'False'
     type: complex
     update_time: '0.10'
-    wintype: firdes.WIN_BLACKMAN_hARRIS
+    wintype: window.WIN_BLACKMAN_hARRIS
   states:
     bus_sink: false
     bus_source: false
@@ -433,11 +437,12 @@ connections:
 - [analog_quadrature_demod_cf_0_0_0, '0', blocks_float_to_short_0, '0']
 - [audio_source_0, '0', freq_xlating_fir_filter_xxx_0_0, '0']
 - [audio_source_0, '0', qtgui_waterfall_sink_x_0_0_0, '0']
-- [blocks_float_to_short_0, '0', blocks_udp_sink_0_0, '0']
-- [blocks_float_to_short_0, '0', blocks_udp_sink_0_0_0, '0']
-- [blocks_float_to_short_0, '0', blocks_udp_sink_0_0_0_0, '0']
+- [blocks_float_to_short_0, '0', network_udp_sink_0, '0']
+- [blocks_float_to_short_0, '0', network_udp_sink_0_0, '0']
+- [blocks_float_to_short_0, '0', network_udp_sink_0_0_0, '0']
 - [freq_xlating_fir_filter_xxx_0_0, '0', analog_quadrature_demod_cf_0_0_0, '0']
 - [freq_xlating_fir_filter_xxx_0_0, '0', qtgui_waterfall_sink_x_0_0_0_1, '0']
 
 metadata:
   file_format: 1
+  grc_version: 3.10.12.0
